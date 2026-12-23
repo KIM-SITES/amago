@@ -1,0 +1,6 @@
+---
+import Arrow from './Arrow.astro';
+interface Props { outline?: boolean; label?: string }
+const { outline = false, label = 'Agendar consulta' } = Astro.props;
+---
+<a class:list={['button', { outline }]} href="#contato" data-book aria-haspopup="dialog">{label} <Arrow /></a>

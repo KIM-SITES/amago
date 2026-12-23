@@ -1,0 +1,172 @@
+---
+import { getImage } from 'astro:assets';
+import Brand from '../components/Brand.astro';
+import Arrow from '../components/Arrow.astro';
+import Book from '../components/Book.astro';
+import Booking from '../components/Booking.astro';
+import Photo from '../components/Photo.astro';
+import Rows from '../components/Rows.astro';
+import Gallery from '../components/Gallery.astro';
+import Mark from '../components/Mark.astro';
+import portrait from '../images/sorriso.png';
+import detail from '../images/espera.png';
+import dentist from '../images/escuta.png';
+import mirror from '../images/espelho.png';
+import reception from '../images/recepcao.png';
+import { links, treatments, visit, questions } from '../content';
+import normal from '../fonts/newsreader-normal.woff2?url';
+import italic from '../fonts/newsreader-italic.woff2?url';
+import sans from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import '../styles/dialogs.css';
+
+const title = 'Âmago — Odontologia | Clínica e tratamentos';
+const description = 'Conheça a filosofia da Âmago, os tratamentos odontológicos e os ambientes da clínica. Projeto demonstrativo com simulação de agendamento.';
+const share = await getImage({ src: reception, width: 1200, height: 630, format: 'jpg' });
+const canonical = Astro.site && new URL('/', Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR" data-type="service" data-buttons="arrow">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F2EB" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={canonical ? new URL(share.src, canonical) : share.src} />
+    <meta property="og:image:alt" content="Recepção da clínica fictícia Âmago" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Âmago — Odontologia',
+      url: canonical?.href,
+      description,
+      inLanguage: 'pt-BR',
+    }).replaceAll('<', '\\u003c')} />
+    {[normal, italic, sans].map(font => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous" />)}
+  </head>
+  <body id="inicio">
+    <header>
+      <div class="wrap">
+        <a class="skip-link" href="#top">Ir para o conteúdo</a>
+        <Brand />
+        <nav aria-label="Principal" id="navigation">
+          {links.map(([id, text]) => <a href={'#'+id}>{text}</a>)}
+          <Book />
+        </nav>
+        <Book outline />
+        <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menu"><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <section class="hero" data-enter="split" aria-labelledby="headline">
+        <div class="wrap">
+          <div class="hero-copy">
+            <div class="intro">
+              <p class="eyebrow">Odontologia humanizada</p>
+              <h1 id="headline"><span>Cuidar do seu</span> <span>sorriso é cuidar</span> <span><em>de você.</em></span></h1>
+              <p class="lead">Na Âmago, cada tratamento começa com uma conversa e respeita a sua história, suas escolhas e o seu tempo.</p>
+              <Book />
+            </div>
+            <a class="discover" href="#clinica"><span class="circle"><Arrow direction="down" /></span>Conheça a clínica</a>
+          </div>
+          <div class="portrait">
+            <Photo src={portrait} alt="Mulher sorrindo de olhos semicerrados ao sol" hero sizes="(max-width: 740px) 90vw, 47vw" />
+            <div class="seal" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs><path id="ring" d="M60,60m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0" /></defs>
+                <text><textPath href="#ring" textLength="288">ÂMAGO · ODONTOLOGIA · ÂMAGO · ODONTOLOGIA · </textPath></text>
+              </svg>
+              <Mark />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="clinica" class="section" aria-labelledby="philosophy">
+        <div class="wrap split">
+          <Photo src={detail} alt="Poltrona de madeira e tecido verde iluminada pelo sol da manhã" />
+          <div class="copy">
+            <p class="eyebrow">A clínica</p>
+            <h2 id="philosophy">Antes de olhar o sorriso, ouvimos <em>você.</em></h2>
+            <p>Às vezes, o que mais importa é voltar a comer algo de que você gosta. Outras vezes, é sorrir para uma foto sem pensar duas vezes.</p>
+            <p>Na Âmago, é essa história que orienta a consulta. Juntos, entendemos o que precisa de atenção agora e o que pode esperar.</p>
+            <a class="textlink" href="#atendimento">Conheça nosso atendimento <Arrow direction="down" /></a>
+          </div>
+        </div>
+      </section>
+      <section id="tratamentos" class="section" aria-labelledby="services-title">
+        <div class="wrap split">
+          <div>
+            <h2 id="services-title">Tratamentos</h2>
+            <Rows rows={treatments} treatments />
+          </div>
+          <Photo src={mirror} alt="Espelho odontológico sobre tecido verde" />
+        </div>
+      </section>
+      <Gallery />
+      <section id="atendimento" class="section" aria-labelledby="visit-title">
+        <div class="wrap split">
+          <div class="copy">
+            <p class="eyebrow">Atendimento</p>
+            <h2 id="visit-title">A primeira <em>consulta</em></h2>
+            <ol>
+              {visit.map(([name, body], i) => <li><span class="index" aria-hidden="true">0{i + 1}</span><div><h3>{name}</h3><p>{body}</p></div></li>)}
+            </ol>
+          </div>
+          <Photo src={dentist} alt="Dentista escuta uma paciente durante a primeira conversa" />
+        </div>
+      </section>
+      <section id="duvidas" class="section" aria-labelledby="faq-title">
+        <div class="wrap split">
+          <h2 id="faq-title">Dúvidas <em>frequentes</em></h2>
+          <Rows rows={questions} />
+        </div>
+      </section>
+      <section id="contato" aria-labelledby="contact-title">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">Contato e agendamento</p>
+            <h2 id="contact-title">Vamos <em>conversar?</em></h2>
+            <p>Experimente preparar uma mensagem para a primeira consulta. Esta é uma demonstração, sem envio de dados ou reserva de horário.</p>
+            <Book label="Simular agendamento" />
+          </div>
+          <Mark />
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footer-top">
+          <Brand />
+          <nav aria-label="Rodapé">
+            {links.map(([id, text]) => <a href={'#'+id}>{text}</a>)}
+          </nav>
+          <a class="circle" href="#inicio" aria-label="Voltar ao início"><Arrow direction="up" /></a>
+        </div>
+        <div class="legal">
+          <span>© {new Date().getFullYear()} Âmago Odontologia</span>
+          <span>Projeto demonstrativo · Clínica fictícia · Imagens geradas por IA</span>
+          <button data-privacy>Privacidade</button>
+        </div>
+      </div>
+    </footer>
+    <Booking />
+    <dialog id="privacy" aria-labelledby="privacy-title">
+      <button class="circle close" aria-label="Fechar privacidade" data-close autofocus></button>
+      <h2 id="privacy-title">Privacidade</h2>
+      <p>Esta demonstração não solicita nome, telefone ou informações de saúde. Suas escolhas ficam apenas na janela de agendamento e são apagadas ao fechá-la.</p>
+      <p>O site não usa cookies de publicidade, ferramentas de análise nem formulários de envio.</p>
+    </dialog>
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

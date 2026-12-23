@@ -1,0 +1,30 @@
+---
+import Arrow from './Arrow.astro';
+const preferences = [
+  { label: 'Dia da semana', name: 'dia', values: ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'] },
+  { label: 'Período', name: 'periodo', values: ['Manhã', 'Tarde'] },
+];
+---
+<dialog id="booking" aria-labelledby="book-title" aria-describedby="book-intro">
+  <button class="circle close" aria-label="Fechar agendamento" data-close autofocus></button>
+  <span class="eyebrow">Demonstração</span>
+  <h2 id="book-title">Agendar consulta</h2>
+  <p id="book-intro">A clínica é fictícia. Escolha suas preferências para ver uma prévia, sem enviar mensagens nem reservar horários.</p>
+  <form method="dialog">
+    {preferences.map(({ label, name, values }) => (
+      <fieldset>
+        <legend>{label}</legend>
+        {values.map(value => (
+          <label><input type="radio" name={name} value={value} required /><span>{value}</span></label>
+        ))}
+      </fieldset>
+    ))}
+    <button class="button" type="submit">Ver prévia da mensagem <Arrow direction="right" /></button>
+  </form>
+  <div class="preview" hidden>
+    <h3 tabindex="-1">Prévia da mensagem</h3>
+    <blockquote></blockquote>
+    <p>Fim da simulação. Você pode alterar as opções ou fechar esta janela.</p>
+    <button class="textlink" data-edit><Arrow direction="left" /> Alterar preferências</button>
+  </div>
+</dialog>

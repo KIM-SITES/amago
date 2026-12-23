@@ -1,0 +1,268 @@
+{
+  "status": "GATE: OPEN 52",
+  "rodadas": 3,
+  "avisos": 23,
+  "excecoes": [],
+  "apontamentos": [
+    {
+      "regra": "flush",
+      "elemento": "div.wrap > div.wall > button:nth-of-type(1) > div.photo",
+      "detalhe": "its button sits 0px above the lower edge of section#ambientes, where the ground changes to section#atendimento"
+    },
+    {
+      "regra": "nav",
+      "elemento": "header > div.wrap > a.brand \"Âmago ODONTOLOGIA\"",
+      "detalhe": "nav link wraps to a second line"
+    },
+    {
+      "regra": "button-styles",
+      "elemento": "(the page)",
+      "detalhe": "3 button styles on the page: pill, outline #343f35 x1 (\"Agendar consulta\"); pill, fill #343f35, outline #343f35 x1 (\"Agendar consulta\"); pill, fill #f5f2eb, outline #343f35 x1 (\"Simular agendamento\")"
+    },
+    {
+      "regra": "same-action",
+      "elemento": "header > div.wrap > a.button.outline \"Agendar consulta\"",
+      "detalhe": "\"Agendar consulta\" appears 2 times in different looks: pill, outline #343f35 and pill, fill #343f35, outline #343f35"
+    },
+    {
+      "regra": "copy-headline",
+      "elemento": "h1#headline \"Cuidar do seu sorriso é cuidar de você.\"",
+      "detalhe": "\"Cuidar do seu sorriso é cuidar de você.\" does not name what is sold (odontologia, from flags)"
+    },
+    {
+      "regra": "copy-fact",
+      "elemento": "h1#headline \"Cuidar do seu sorriso é cuidar de você.\"",
+      "detalhe": "the first screen holds no number, price, date, place, platform or genre"
+    },
+    {
+      "regra": "copy-headings",
+      "elemento": "h2#philosophy \"Antes de olhar o sorriso, ouvimos você.\"",
+      "detalhe": "\"Antes de olhar o sorriso, ouvimos você.\" names no product, part, place or section (9 headings like it; at most one brand line per page) (and 8 more like it: \"Tratamentos\", \"Nossos ambientes\", \"A primeira consulta\", \"O que trouxe você aqui\", ...)"
+    },
+    {
+      "regra": "tilt",
+      "elemento": "div.wrap > div.portrait > div.seal > svg:nth-of-type(1) \"ÂMAGO · ODONTOLOGIA · ÂMAGO · ODONTOLOGI\"",
+      "detalhe": "\"ÂMAGO · ODONTOLOGIA · ÂMAGO · ODONTOLOGI\" is set on a curve (an SVG textPath)"
+    },
+    {
+      "regra": "effect-kind",
+      "elemento": "(the page)",
+      "detalhe": "a service page (--type) moves with the scroll: scroll libraries or timelines (ScrollTrigger, ScrollSmoother): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)"
+    },
+    {
+      "regra": "hero-enter",
+      "elemento": "main#top > section.hero",
+      "detalhe": "the hero does not enter on load: no head line setting html.m-enter (motion.md, The hero's entrance)"
+    },
+    {
+      "regra": "moment-none",
+      "elemento": "(the page)",
+      "detalhe": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)"
+    },
+    {
+      "regra": "section-height",
+      "elemento": "footer \"Âmago OdontologiaA clínicaTratamentosAmb\"",
+      "detalhe": "the section is 226px tall (0.3 screens), 674px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)"
+    },
+    {
+      "regra": "section-height",
+      "elemento": "section#contato \"Contato e agendamentoVamos conversar?Exp\"",
+      "detalhe": "the section is 574px tall (0.6 screens), 326px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)"
+    },
+    {
+      "regra": "section-height",
+      "elemento": "section#duvidas \"Dúvidas frequentesComo funciona a primei\"",
+      "detalhe": "the section is 657px tall (0.7 screens), 243px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 4 more like it: \"AtendimentoA primeira co\", \"Nossos ambientesDa recep\", \"A clínicaAntes de olhar \") (SR-2)"
+    },
+    {
+      "regra": "section-height",
+      "elemento": "section#atendimento \"AtendimentoA primeira consulta01O que tr\"",
+      "detalhe": "the section starts at 3451px, 149px above the screen grid (4 x 900px): sections start on whole screens (and 4 more like it: \"Odontologia humanizadaCu\", \"Nossos ambientesDa recep\", \"Dúvidas frequentesComo f\") (SR-2)"
+    },
+    {
+      "regra": "section-height",
+      "elemento": "section#ambientes \"Nossos ambientesDa recepção ao consultór\"",
+      "detalhe": "the section's content does not fit it: its lowest content ends 817px below its top, past 745px (the section less 72px of bottom padding) (SR-2)"
+    },
+    {
+      "regra": "one-section",
+      "elemento": "h2#contact-title \"Vamos conversar?\"",
+      "detalhe": "the screen at scroll 4500px (stride 5) shows 305px of section 7 and the heading of section 7 whole and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)"
+    },
+    {
+      "regra": "one-section",
+      "elemento": "section#contato \"Contato e agendamentoVamos conversar?Exp\"",
+      "detalhe": "the screen at scroll 4438px (the top of section 6) shows 243px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)"
+    },
+    {
+      "regra": "one-section",
+      "elemento": "div.wrap > div.footer-top > a.brand > span \"Âmago Odontologia\"",
+      "detalhe": "the screen at scroll 4995px (the top of section 7) shows 226px of section 8 and the heading of section 8 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (and 7 more like it: scroll 2700px, scroll 109px, scroll 2634px) (SR-4)"
+    },
+    {
+      "regra": "one-heading",
+      "elemento": "h2#contact-title \"Vamos conversar?\"",
+      "detalhe": "headings of two sections show whole on one screen at 4 of 100 scroll positions (4%; at scroll 4500, 4550, 4900, 4950px), here with \"Dúvidas frequentes\": at most 3% on a desktop (SR-5)"
+    },
+    {
+      "regra": "container-edges",
+      "elemento": "header \"Ir para o conteúdoÂmago OdontologiaA clí\"",
+      "detalhe": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)"
+    },
+    {
+      "regra": "container-edges",
+      "elemento": "footer \"Âmago OdontologiaA clínicaTratamentosAmb\"",
+      "detalhe": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)"
+    },
+    {
+      "regra": "container-edges",
+      "elemento": "main#top > section.hero > div.wrap \"Odontologia humanizadaCuidar do seu sorr\"",
+      "detalhe": "the hero's .wrap holds 2 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)"
+    },
+    {
+      "regra": "container-edges",
+      "elemento": "section#clinica > div.wrap.split > div.copy > p.eyebrow \"A clínica\"",
+      "detalhe": "1 text block starts on a left line at x 836, 756px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)"
+    },
+    {
+      "regra": "container-edges",
+      "elemento": "h2#philosophy \"Antes de olhar o sorriso, ouvimos você.\"",
+      "detalhe": "3 text blocks start on a left line at x 778, 698px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Às vezes, o que mais importa é v\", \"Na Âmago, é essa história que or\") (SR-6)"
+    },
+    {
+      "regra": "container-edges",
+      "elemento": "div.wrap > div.wall > button:nth-of-type(1) > div.photo",
+      "detalhe": "a box over half the container wide runs 80-919px, not on the container's lines at 80-1360px (SR-6)"
+    },
+    {
+      "regra": "split-pair",
+      "elemento": "main#top > section.hero > div.wrap \"Odontologia humanizadaCuidar do seu sorr\"",
+      "detalhe": "the two columns of the split start 77px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)"
+    },
+    {
+      "regra": "split-pair",
+      "elemento": "section#atendimento > div.wrap.split \"AtendimentoA primeira consulta01O que tr\"",
+      "detalhe": "the two columns of the split start 66px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)"
+    },
+    {
+      "regra": "split-pair",
+      "elemento": "section#clinica > div.wrap.split \"A clínicaAntes de olhar o sorriso, ouvim\"",
+      "detalhe": "the two columns of the split start 19px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (and 1 more like it: \"Contato e agendamentoVam\") (SR-8)"
+    },
+    {
+      "regra": "split-pair",
+      "elemento": "section#contato > div.wrap \"Contato e agendamentoVamos conversar?Exp\"",
+      "detalhe": "the split's columns are off the page's one pair of lines: its right column starts at x 963, the first split's at 694; its right column starts at x 963, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)"
+    },
+    {
+      "regra": "flush",
+      "elemento": "div.wrap > div.wall > button:nth-of-type(2) > div.photo",
+      "detalhe": "its button sits 0px above the lower edge of section#ambientes, where the ground changes to section#atendimento"
+    },
+    {
+      "regra": "nav",
+      "elemento": "header",
+      "detalhe": "the nav has no bar, and its pieces sit past the content's edges (23-376px against 24-366px)"
+    },
+    {
+      "regra": "hero-fill",
+      "elemento": "section#clinica \"Antes de olhar o sorriso, ouvimos você.\"",
+      "detalhe": "the next section shows on the first screen: it starts at 750px on a 1024px screen (the hero ends at 750px)"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "section.hero div.portrait \"ÂMAGO · ODONTOLOGIA · ÂMAGO · OD\"",
+      "detalhe": "starts at x 694.4; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-right",
+      "elemento": "#clinica div.photo",
+      "detalhe": "ends at x 662.4; the right line is 1360.1"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#clinica div.copy \"A clínicaAntes de olhar o sorris\"",
+      "detalhe": "starts at x 777.6; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#clinica p.eyebrow \"A clínica\"",
+      "detalhe": "starts at x 777.6; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#clinica h2 \"Antes de olhar o sorriso, ouvimo\"",
+      "detalhe": "starts at x 777.6; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#clinica p \"Às vezes, o que mais importa é v\"",
+      "detalhe": "starts at x 777.6; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#clinica p \"Na Âmago, é essa história que or\"",
+      "detalhe": "starts at x 777.6; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#tratamentos div.photo",
+      "detalhe": "starts at x 874.7; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#ambientes p \"Da recepção ao consultório, a lu\"",
+      "detalhe": "starts at x 1009.9; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#atendimento div.photo",
+      "detalhe": "starts at x 777.6; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#duvidas div.rows \"Como funciona a primeira consult\"",
+      "detalhe": "starts at x 626.2; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-left",
+      "elemento": "#contato svg",
+      "detalhe": "starts at x 963.3; the lines are 79.9 and the column starts"
+    },
+    {
+      "regra": "edge-right",
+      "elemento": "#contato svg",
+      "detalhe": "ends at x 1296.1; the right line is 1360.1"
+    },
+    {
+      "regra": "screen-short",
+      "elemento": "section.hero section.hero \"Odontologia humanizadaCuidar do \"",
+      "detalhe": "791px tall; one screen under the nav is 900px"
+    },
+    {
+      "regra": "screen-short",
+      "elemento": "#clinica section.section \"A clínicaAntes de olhar o sorris\"",
+      "detalhe": "865px tall; one screen under the nav is 900px"
+    },
+    {
+      "regra": "screen-short",
+      "elemento": "#tratamentos section.section \"Tratamentos01Odontologia prevent\"",
+      "detalhe": "869px tall; one screen under the nav is 900px"
+    },
+    {
+      "regra": "neighbour",
+      "elemento": "#duvidas section.section \"Dúvidas frequentesComo funciona \"",
+      "detalhe": "framed, 133px of #contato section \"Contato e agendamentoVamos conve\" shows"
+    },
+    {
+      "regra": "hero-fold",
+      "elemento": "section.hero section.hero \"Odontologia humanizadaCuidar do \"",
+      "detalhe": "starts at y 109, not under the nav"
+    },
+    {
+      "regra": "neighbour",
+      "elemento": "#ambientes section \"Nossos ambientesDa recepção ao c\"",
+      "detalhe": "framed, 104px of #atendimento section.section \"AtendimentoA primeira consulta01\" shows"
+    }
+  ]
+}

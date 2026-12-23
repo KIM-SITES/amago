@@ -1,0 +1,37 @@
+---
+import reception from '../images/recepcao.png';
+import office from '../images/consultorio.png';
+import garden from '../images/jardim.png';
+import Photo from './Photo.astro';
+import Arrow from './Arrow.astro';
+const images = [
+  [reception, 'Recepção com balcão de pedra, poltronas verdes e janelas amplas'],
+  [office, 'Consultório com cadeira odontológica junto à janela voltada para as árvores'],
+  [garden, 'Corredor com arco de alvenaria e vista para o jardim interno'],
+] as const;
+---
+<section id="ambientes" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="gallery-head">
+      <h2 id="gallery-title">Nossos <em>ambientes</em></h2>
+      <p>Da recepção ao consultório, a luz do jardim acompanha você.</p>
+    </div>
+    <div class="wall">
+      {images.map(([src, alt], i) => (
+        <button data-photo aria-label={'Ampliar imagem — ' + alt} aria-haspopup="dialog">
+          <Photo src={src} alt={alt} sizes={i === 0 ? '(max-width: 740px) 90vw, 59vw' : '(max-width: 740px) 44vw, 30vw'} />
+          <span class="circle"><Arrow /></span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <dialog id="viewer" aria-label="Galeria de ambientes">
+    <button class="circle close" aria-label="Fechar galeria" data-close autofocus></button>
+    <div class="enlargement"></div>
+    <div class="controls">
+      <button class="circle" data-step="-1" aria-label="Imagem anterior"><Arrow direction="left" /></button>
+      <span aria-live="polite"></span>
+      <button class="circle" data-step="1" aria-label="Próxima imagem"><Arrow direction="right" /></button>
+    </div>
+  </dialog>
+</section>

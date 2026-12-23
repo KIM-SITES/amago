@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  hero?: boolean;
+  sizes?: string;
+}
+const { src, alt, hero = false, sizes = '(max-width: 740px) 90vw, 45vw' } = Astro.props;
+---
+<div class="photo" data-reveal={!hero || undefined}>
+  <div class="parallax">
+    <Image src={src} alt={alt} format="webp" quality={hero ? 86 : 82}
+      widths={[400, 640, 840, 1080, src.width]} sizes={sizes}
+      loading={hero ? 'eager' : 'lazy'} fetchpriority={hero ? 'high' : 'auto'} />
+  </div>
+</div>

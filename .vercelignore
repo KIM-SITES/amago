@@ -1,0 +1,6 @@
+.taste-skill/
+.qa/
+docs/
+tests/
+*.zip
+*.log

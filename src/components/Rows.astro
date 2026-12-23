@@ -1,0 +1,15 @@
+---
+interface Props { rows: string[][]; treatments?: boolean }
+const { rows, treatments = false } = Astro.props;
+---
+<div class:list={['rows', { services: treatments }]}>
+  {rows.map(([label, text], i) => (
+    <details name={treatments ? 'especialidades' : 'perguntas'}>
+      <summary>
+        {treatments && <span class="index" aria-hidden="true">0{i+1}</span>}
+        <span>{label}</span><span class="plus" aria-hidden="true"></span>
+      </summary>
+      <p>{text}</p>
+    </details>
+  ))}
+</div>
